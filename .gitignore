@@ -1,0 +1,16 @@
+# Rust & Cargo
+target
+Cargo.lock
+
+# Environnement & secrets
+.env
+*.pem
+*.key
+
+# Docker
+.dockerignore
+
+# IDEs
+.idea/
+.vscode/
+*.swp
