@@ -1,0 +1,8 @@
+[package]
+name = "cyber-rust-cicd"
+version = "1.0.0"
+edition = "2026"
+authors = ["Océane"]
+description = "Example project CICD cyber"
+
+[dependencies]
