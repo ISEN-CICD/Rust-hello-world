@@ -10,6 +10,11 @@ pub fn generate_greeting(name: &str) -> String {
     }
 }
 
+pub fn free_delivery(total_cents: u32) -> bool {
+    total_cents > 5_000
+
+}
+
 /// Basic arithmetic function to demonstrate unit testing and code coverage.
 pub fn add(a: i32, b: i32) -> i32 {
     a + b
@@ -18,7 +23,7 @@ pub fn add(a: i32, b: i32) -> i32 {
 fn main() {
     let message = generate_greeting("Cybersecurity Master 1");
     println!("{}", message);
-    println!("2 + 2 = {}", add(2, 2));
+    println!("2 + 2 = {}", add(2, 2))
 }
 
 #[cfg(test)]
@@ -42,4 +47,12 @@ mod tests {
         assert_eq!(add(2, 3), 5);
         assert_eq!(add(-1, 1), 0);
     }
+
+    #[test]
+    fn free_delivery_at_threshold() {
+        assert!(free_delivery(5_000));
+    }
+
 }
+
+
