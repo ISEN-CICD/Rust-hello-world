@@ -11,8 +11,16 @@ pub fn generate_greeting(name: &str) -> String {
 }
 
 pub fn free_delivery(total_cents: u32) -> bool {
-    total_cents > 5_000
+    total_cents >= 5_000
+}
 
+/// Hashes a user password before storing it.
+/// VULNERABLE: MD5 is cryptographically broken and unsuitable for password hashing.
+pub fn hash_password(password: &str) -> String {
+    use md5::Digest;
+    let mut hasher = md5::Md5::new();
+    hasher.update(password.as_bytes());
+    format!("{:x}", hasher.finalize())
 }
 
 /// Basic arithmetic function to demonstrate unit testing and code coverage.
@@ -23,7 +31,7 @@ pub fn add(a: i32, b: i32) -> i32 {
 fn main() {
     let message = generate_greeting("Cybersecurity Master 1");
     println!("{}", message);
-    println!("2 + 2 = {}", add(2, 2))
+    println!("2 + 2 = {}", add(2, 2));
 }
 
 #[cfg(test)]
@@ -52,7 +60,4 @@ mod tests {
     fn free_delivery_at_threshold() {
         assert!(free_delivery(5_000));
     }
-
 }
-
-
