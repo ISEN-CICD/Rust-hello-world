@@ -11,7 +11,7 @@ pub fn generate_greeting(name: &str) -> String {
 }
 
 pub fn free_delivery(total_cents: u32) -> bool {
-    total_cents > 5_000
+    total_cents >= 5_000
 
 }
 
@@ -23,7 +23,7 @@ pub fn add(a: i32, b: i32) -> i32 {
 fn main() {
     let message = generate_greeting("Cybersecurity Master 1");
     println!("{}", message);
-    println!("2 + 2 = {}", add(2, 2))
+    println!("2 + 2 = {}", add(2, 2));
 }
 
 #[cfg(test)]
