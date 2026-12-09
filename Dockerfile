@@ -2,7 +2,7 @@
 # Stage 1: Build the statically-linked Rust binary (Multi-stage build)
 # ==============================================================================
 # Using Alpine Rust image with musl libc to produce a static standalone executable
-FROM rust:1.80-alpine AS builder
+FROM rust:1.85-alpine AS builder
 
 # Install required build dependencies for musl static linking
 RUN apk add --no-cache musl-dev
@@ -37,3 +37,5 @@ USER nonroot:nonroot
 
 # Entrypoint for the binary
 ENTRYPOINT ["/usr/local/bin/cyber-rust-cicd"]
+
+
