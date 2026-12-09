@@ -14,10 +14,10 @@ pub fn free_delivery(total_cents: u32) -> bool {
     total_cents >= 5_000
 }
 
-/// Connects to the payment provider API.
-/// VULNERABLE: hardcoded secret committed to source control.
-pub fn payment_api_key() -> &'static str {
-    "AKIAIOSFODNN7EXAMPLE"
+/// Hashes a user password before storing it.
+/// VULNERABLE: MD5 is cryptographically broken and unsuitable for password hashing.
+pub fn hash_password(password: &str) -> String {
+    format!("{:x}", md5::compute(password))
 }
 
 /// Basic arithmetic function to demonstrate unit testing and code coverage.
