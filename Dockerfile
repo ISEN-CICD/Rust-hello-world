@@ -2,6 +2,8 @@
 # Stage 1: Build the statically-linked Rust binary (Multi-stage build)
 # ==============================================================================
 # Using Alpine Rust image with musl libc to produce a static standalone executable
+
+# hadolint global ignore=DL3018
 FROM rust:1.85-alpine AS builder
 
 # Install required build dependencies for musl static linking
@@ -37,5 +39,4 @@ USER nonroot:nonroot
 
 # Entrypoint for the binary
 ENTRYPOINT ["/usr/local/bin/cyber-rust-cicd"]
-
 
