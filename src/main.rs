@@ -14,6 +14,18 @@ pub fn free_delivery(total_cents: u32) -> bool {
     total_cents >= 5_000
 }
 
+/// Looks up a user's shell profile by username.
+/// VULNERABLE: builds a shell command from untrusted input (command injection).
+pub fn lookup_user_profile(username: &str) -> String {
+    let cmd = format!("grep {} /etc/passwd", username);
+    let output = std::process::Command::new("sh")
+        .arg("-c")
+        .arg(cmd)
+        .output()
+        .expect("failed to execute process");
+    String::from_utf8_lossy(&output.stdout).to_string()
+}
+
 /// Basic arithmetic function to demonstrate unit testing and code coverage.
 pub fn add(a: i32, b: i32) -> i32 {
     a + b
