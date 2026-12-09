@@ -6,4 +6,5 @@ authors = ["Océane"]
 description = "Example project CICD cyber"
 
 [dependencies]
-md-5 = "0.10"
+argon2 = { version = "0.5", features = ["std"] }
+rand_core = { version = "0.6", features = ["getrandom"] }
