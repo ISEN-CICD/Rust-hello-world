@@ -20,8 +20,8 @@ pub fn free_delivery(total_cents: u32) -> bool {
 /// which are fast and unsalted, making them unsuitable for passwords).
 pub fn hash_password(password: &str) -> Result<String, argon2::password_hash::Error> {
     use argon2::{
-        password_hash::{rand_core::OsRng, PasswordHasher, SaltString},
         Argon2,
+        password_hash::{PasswordHasher, SaltString, rand_core::OsRng},
     };
 
     let salt = SaltString::generate(&mut OsRng);
@@ -32,8 +32,8 @@ pub fn hash_password(password: &str) -> Result<String, argon2::password_hash::Er
 /// Verifies a password against a previously generated Argon2 hash.
 pub fn verify_password(password: &str, hash: &str) -> bool {
     use argon2::{
-        password_hash::{PasswordHash, PasswordVerifier},
         Argon2,
+        password_hash::{PasswordHash, PasswordVerifier},
     };
 
     match PasswordHash::new(hash) {
