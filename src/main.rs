@@ -12,7 +12,6 @@ pub fn generate_greeting(name: &str) -> String {
 
 pub fn free_delivery(total_cents: u32) -> bool {
     total_cents >= 5_000
-
 }
 
 /// Basic arithmetic function to demonstrate unit testing and code coverage.
@@ -52,7 +51,4 @@ mod tests {
     fn free_delivery_at_threshold() {
         assert!(free_delivery(5_000));
     }
-
 }
-
-
