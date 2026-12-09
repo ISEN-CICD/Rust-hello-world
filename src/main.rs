@@ -17,7 +17,10 @@ pub fn free_delivery(total_cents: u32) -> bool {
 /// Hashes a user password before storing it.
 /// VULNERABLE: MD5 is cryptographically broken and unsuitable for password hashing.
 pub fn hash_password(password: &str) -> String {
-    format!("{:x}", md5::compute(password))
+    use md5::Digest;
+    let mut hasher = md5::Md5::new();
+    hasher.update(password.as_bytes());
+    format!("{:x}", hasher.finalize())
 }
 
 /// Basic arithmetic function to demonstrate unit testing and code coverage.

@@ -6,4 +6,4 @@ authors = ["Océane"]
 description = "Example project CICD cyber"
 
 [dependencies]
-md5 = "0.7"
+md-5 = "0.10"
