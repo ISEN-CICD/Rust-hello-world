@@ -6,3 +6,34 @@ on:
   pull_request:
     branches: [ "master" ]
 
+jobs:
+  lint-code:
+    name: 🔍 Lint Rust Code
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Check formatting (rustfmt)
+        run: cargo fmt -- --check
+      - name: Run Clippy (linter)
+        run: cargo clippy -- -D warnings
+ # ========================================================
+  # JOB 2: Dockerfile Linting (Hadolint)
+  # ========================================================
+  lint-dockerfile:
+    name: 🐳 Lint Dockerfile
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Lint Dockerfile with Hadolint
+        uses: hadolint/hadolint-action@v3.1.0
+        with:
+          dockerfile: Dockerfile
+          failure-threshold: warning
