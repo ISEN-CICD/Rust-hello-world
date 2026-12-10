@@ -1,0 +1,34 @@
+name: Publish container
+on:
+  push:
+    branches: [ "master" ]
+
+
+ # ========================================================
+  # JOB 6: Push to Docker Hub (if scans pass & on main branch)
+  # ========================================================
+env:
+  IMAGE_NAME: ${{ secrets.DOCKERHUB_USERNAME }}/cyber-rust-cicd
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      -
+        name: Login to Docker Hub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      -
+        name: Set up QEMU
+        uses: docker/setup-qemu-action@v4
+      -
+        name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+      -
+        name: Build and push
+        uses: docker/build-push-action@v7
+        with:
+          push: true
+          tags: ${{ env.IMAGE_NAME }}:1.0.0
