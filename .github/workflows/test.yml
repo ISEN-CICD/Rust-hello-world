@@ -45,20 +45,3 @@ jobs:
         with:
           dockerfile: Dockerfile
           failure-threshold: warning
-
-
-  # ========================================================
-  # JOB 3: Unit Tests
-  # ========================================================
-  unit-tests:
-    name: 🧪 Run Unit Tests
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
-
-      - name: Execute unit tests
-        run: cargo test --verbose

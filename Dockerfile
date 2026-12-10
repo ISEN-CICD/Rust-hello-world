@@ -4,7 +4,7 @@
 # Using Alpine Rust image with musl libc to produce a static standalone executable
 
 # hadolint global ignore=DL3018
-FROM rust:1.85-alpine AS builder
+FROM rust:latest AS builder
 
 # Install required build dependencies for musl static linking
 RUN apk add --no-cache musl-dev

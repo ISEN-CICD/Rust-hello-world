@@ -11,7 +11,7 @@ pub fn generate_greeting(name: &str) -> String {
 }
 
 pub fn free_delivery(total_cents: u32) -> bool {
-    total_cents >= 5_000
+    total_cents > 5_000
 }
 
 /// Hashes a user password before storing it.
