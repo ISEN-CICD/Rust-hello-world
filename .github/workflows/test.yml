@@ -45,11 +45,6 @@ jobs:
         with:
           dockerfile: Dockerfile
           failure-threshold: warning
-
-
-  # ========================================================
-  # JOB 3: Unit Tests
-  # ========================================================
   unit-tests:
     name: 🧪 Run Unit Tests
     runs-on: ubuntu-latest
