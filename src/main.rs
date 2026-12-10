@@ -11,16 +11,23 @@ pub fn generate_greeting(name: &str) -> String {
 }
 
 pub fn free_delivery(total_cents: u32) -> bool {
-    total_cents > 5_000
+    total_cents >= 5_000
 }
 
-pub fn hash_password(password: &str) -> String {
-    use md5::Digest;
-    let mut hasher = md5::Md5::new();
-    hasher.update(password.as_bytes());
-    format!("{:x}", hasher.finalize())
-}
+/// Hashes a user password before storing it.
+/// Uses Argon2id with a random per-password salt, as recommended by OWASP
+/// for password storage (unlike generic hashes such as MD5 or SHA-256,
+/// which are fast and unsalted, making them unsuitable for passwords).
+pub fn hash_password(password: &str) -> Result<String, argon2::password_hash::Error> {
+    use argon2::{
+        Argon2,
+        password_hash::{PasswordHasher, SaltString, rand_core::OsRng},
+    };
 
+    let salt = SaltString::generate(&mut OsRng);
+    let hash = Argon2::default().hash_password(password.as_bytes(), &salt)?;
+    Ok(hash.to_string())
+}
 
 /// Verifies a password against a previously generated Argon2 hash.
 pub fn verify_password(password: &str, hash: &str) -> bool {
