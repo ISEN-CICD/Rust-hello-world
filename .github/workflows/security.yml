@@ -1,18 +1,8 @@
 name: Security audit
 on:
   push:
-    paths:
-      - '**/Cargo.toml'
-      - '**/Cargo.lock'
-      - 'src/**'
-      - 'Dockerfile'
     branches: [ "master" ]
   pull_request:
-    paths:
-      - '**/Cargo.toml'
-      - '**/Cargo.lock'
-      - 'src/**'
-      - 'Dockerfile'
     branches: [ "master" ]
   workflow_run:
     workflows: ["Test"]
